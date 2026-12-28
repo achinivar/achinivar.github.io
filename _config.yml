@@ -1,0 +1,23 @@
+# Site settings
+title: "Abhay Chinivar"
+description: "Blog about personal projects, Local AI, and whatever else my brain comes up with."
+author: "Abhay Chinivar"
+url: "https://achinivar.github.io"
+baseurl: ""
+lang: "en"
+timezone: "America/Los_Angeles"
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+permalink: /:year/:month/:day/:title/
+
+# Files not to copy into the built site
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .gitignore

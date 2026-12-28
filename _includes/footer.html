@@ -1,0 +1,21 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; {{ site.time | date: '%Y' }} {{ site.author | escape }}. Built with <a href="https://jekyllrb.com/">Jekyll</a> and published via <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+  </div>
+</footer>
+<script>
+  (function () {
+    var toggle = document.getElementById('theme-toggle');
+    if (!toggle) return;
+    function sync() {
+      toggle.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾';
+    }
+    sync();
+    toggle.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      sync();
+    });
+  })();
+</script>
