@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660" role="img" aria-labelledby="title desc">
+  <title id="title">Local AI stack</title>
+  <desc id="desc">Clients connect to an inference engine through an OpenAI-compatible API. The inference engine runs on RAM and GPU hardware; RAM holds model weights and the KV cache, and the GPU exchanges data with RAM.</desc>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .client-title { font-size: 22px; font-weight: 700; fill: #1a1a1a; }
+    .client-sub { font-size: 16px; fill: #6b7280; }
+    .engine-title { font-size: 24px; font-weight: 700; fill: #ffffff; }
+    .engine-sub { font-size: 17px; fill: #dbeafe; }
+    .hardware-title { font-size: 24px; font-weight: 700; fill: #1a1a1a; }
+    .section-title { font-size: 18px; font-weight: 600; fill: #1a1a1a; }
+    .api-label { font-size: 18px; font-weight: 700; fill: #2563eb; }
+    .container-label { font-size: 18px; font-weight: 700; fill: #4b5563; letter-spacing: 0.08em; }
+    .connector { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .hardware-connector { fill: none; stroke: #2563eb; stroke-width: 2; }
+    .bandwidth-arrow { fill: none; stroke: #4b5563; stroke-width: 2; }
+  </style>
+
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="660" fill="#ffffff"/>
+
+  <!-- Top layer: clients -->
+  <g class="sans">
+    <rect x="20" y="30" width="280" height="110" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="160" y="72" text-anchor="middle" class="client-title">Coding Agent</text>
+    <text x="160" y="100" text-anchor="middle" class="client-sub">(OpenCode, Pi,</text>
+    <text x="160" y="122" text-anchor="middle" class="client-sub">Claude Code, Codex)</text>
+
+    <rect x="340" y="30" width="280" height="110" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="480" y="72" text-anchor="middle" class="client-title">Chat Agent</text>
+    <text x="480" y="105" text-anchor="middle" class="client-sub">(OpenWebUI)</text>
+
+    <rect x="660" y="30" width="280" height="110" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="800" y="60" text-anchor="middle" class="client-title" style="font-size:20px">Any harness supporting</text>
+    <text x="800" y="84" text-anchor="middle" class="client-title" style="font-size:20px">OpenAI-compatible APIs</text>
+    <text x="800" y="112" text-anchor="middle" class="client-sub">(Hermes, Openclaw)</text>
+  </g>
+
+  <!-- Connectors: clients to the API bus, then to the inference engine -->
+  <line class="connector" x1="160" y1="190" x2="160" y2="140" marker-end="url(#arrow-blue)"/>
+  <line class="connector" x1="480" y1="190" x2="480" y2="140" marker-end="url(#arrow-blue)"/>
+  <line class="connector" x1="800" y1="190" x2="800" y2="140" marker-end="url(#arrow-blue)"/>
+  <line class="connector" x1="160" y1="190" x2="800" y2="190"/>
+  <line class="connector" x1="480" y1="245" x2="480" y2="190"/>
+
+  <g class="sans">
+    <text x="500" y="212" class="api-label">OpenAI-compatible API</text>
+  </g>
+
+  <!-- Inference engine -->
+  <rect x="150" y="245" width="660" height="85" rx="10" fill="#2563eb" stroke="#1d4ed8" stroke-width="1.5"/>
+  <g class="sans">
+    <text x="480" y="278" text-anchor="middle" class="engine-title">Inference Engine</text>
+    <text x="480" y="306" text-anchor="middle" class="engine-sub">(llama.cpp, ollama, vLLM, basalt)</text>
+  </g>
+
+  <!-- Connectors: inference engine to hardware -->
+  <line class="hardware-connector" x1="210" y1="330" x2="210" y2="400" marker-end="url(#arrow-blue)"/>
+  <line class="hardware-connector" x1="750" y1="330" x2="750" y2="400" marker-end="url(#arrow-blue)"/>
+
+  <!-- Hardware container: RAM and GPU -->
+  <rect x="15" y="382" width="930" height="218" rx="12" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="480" y="368" text-anchor="middle" class="sans container-label">HARDWARE</text>
+
+  <!-- Hardware: RAM -->
+  <rect x="30" y="400" width="360" height="190" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <g class="sans">
+    <text x="210" y="432" text-anchor="middle" class="hardware-title">RAM</text>
+  </g>
+  <line x1="30" y1="450" x2="390" y2="450" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="50" y="460" width="320" height="55" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <rect x="50" y="525" width="320" height="55" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <g class="sans">
+    <text x="210" y="494" text-anchor="middle" class="section-title">model weights</text>
+    <text x="210" y="559" text-anchor="middle" class="section-title">KV cache</text>
+  </g>
+
+  <!-- Two-way arrow between RAM and GPU -->
+  <line class="bandwidth-arrow" x1="396" y1="495" x2="564" y2="495" marker-start="url(#arrow-dark)" marker-end="url(#arrow-dark)"/>
+
+  <!-- Hardware: GPU -->
+  <rect x="570" y="400" width="360" height="190" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="750" y="502" text-anchor="middle" class="sans hardware-title">GPU</text>
+</svg>
