@@ -28,7 +28,7 @@ Most, if not all, inference engines provide something called an "**OpenAI-compat
 
 The diagram below shows how a typical stack looks like -
 
-![Local AI Stack](../assets/images/local-ai-stack.svg)
+![Local AI Stack]({{ "/assets/images/local-ai-stack.svg" | relative_url }})
 
 Now, if all you want to do is run a model and chat with it, you can do that very easily with Ollama and LM Studio. If you also want a harness that does more, ollama also shares ways to launch the harness with a one line command.
 
