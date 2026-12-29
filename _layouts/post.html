@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}" data-theme="light">
+<head>
+  {% include head.html %}
+</head>
+<body>
+  {% include header.html %}
+  <main class="wrap">
+    <article>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time></p>
+      {{ content }}
+    </article>
+    <nav class="post-nav" aria-label="Post navigation">
+      {% if page.previous %}
+        <a href="{{ page.previous.url | relative_url }}">&larr; {{ page.previous.title | escape }}</a>
+      {% endif %}
+      <a href="{{ '/' | relative_url }}">All posts</a>
+      {% if page.next %}
+        <a href="{{ page.next.url | relative_url }}">{{ page.next.title | escape }} &rarr;</a>
+      {% endif %}
+    </nav>
+  </main>
+  {% include footer.html %}
+</body>
+</html>
